@@ -108,4 +108,23 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/akinolaemmanuel49/oja",
     demoUrl: "https://youtu.be/awMucg0w7Ag",
   },
+  {
+    title: "LockKeep",
+    description:
+      "Zero Trust Secrets Manager LockKeep is a self- hosted, zero - knowledge secrets manager built with security - first principles.It encrypts all vault items client - side, supports modern KDF algorithms(scrypt, Argon2id), and automatically migrates secrets to match your organization's current crypto policy.",
+    tech: [
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "Gin",
+      "Golang",
+      "MongoDB",
+      "Auth0",
+      "Docker",
+      "Traefik"
+    ],
+    image: "https://res.cloudinary.com/dikkedkzf/image/upload/v1784633843/Screenshot_2026-07-21_122202_ape5sd.png",
+    githubUrl: "https://github.com/akinolaemmanuel49/lockkeep",
+    // demoUrl:""
+  }
 ];
