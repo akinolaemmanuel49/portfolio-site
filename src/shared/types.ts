@@ -5,6 +5,7 @@ export type Skill = {
 
 export type Achievement = {
   product: string;
+  url: string;
   points: string[];
 };
 

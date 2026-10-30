@@ -47,12 +47,13 @@ export const experiences: Experience[] = [
   {
     title: "Full Stack Web Developer",
     company: "UnboxdHQ",
-    period: "February, 2025 - January, 2026",
+    period: "February, 2025 - August, 2025",
     description:
       "Implemented and maintained features across two core products, delivering improvements in performance and user experience.",
     achievements: [
       {
         product: "Weddn",
+        url: "https://www.weddn.co/",
         points: [
           "Enhanced the LoveWall feature by implementing video status functionality using Cloudflare Streams, resulting in higher user engagement.",
           "Optimized back-office query performance by implementing pre-calculated documents, reducing processing time from 3–8 minutes to 10–50 seconds.",
@@ -61,6 +62,7 @@ export const experiences: Experience[] = [
       },
       {
         product: "Unboxd",
+        url: "https://unboxd.co",
         points: [
           "Fixed critical bugs and optimized image rendering workflows, significantly improving frontend performance and user experience.",
           "Ensured platform stability and reliable delivery of media content.",
@@ -78,6 +80,7 @@ export const experiences: Experience[] = [
     achievements: [
       {
         product: "Zirro",
+        url: "https://zirro.app",
         points: [
           "Developed and maintained a comprehensive SaaS platform that streamlines business operations, from retail inventory management to client-facing storefronts.",
           "Implemented new features, resolved bugs, and optimized backend performance with emphasis on Go concurrency, enhancing responsiveness and overall efficiency.",
@@ -125,6 +128,6 @@ export const projects: Project[] = [
     ],
     image: "https://res.cloudinary.com/dikkedkzf/image/upload/v1784633843/Screenshot_2026-07-21_122202_ape5sd.png",
     githubUrl: "https://github.com/akinolaemmanuel49/lockkeep",
-    // demoUrl:""
+    demoUrl:"https://lockkeep.vercel.app"
   }
 ];

@@ -59,9 +59,11 @@ export function Experience({
               <div className="space-y-6">
                 {exp.achievements.map((ach, i) => (
                   <div key={i} className="space-y-3">
-                    <h4 className="text-base sm:text-lg font-semibold text-cyan-500 dark:text-cyan-300">
-                      {ach.product}
-                    </h4>
+                    <a href={ach.url} target="_blank">
+                      <h4 className="text-base sm:text-lg font-semibold text-cyan-500 dark:text-cyan-300">
+                        {ach.product}
+                      </h4>
+                    </a>
                     <ul className="space-y-2 pl-2">
                       {ach.points.map((point, j) => (
                         <li
