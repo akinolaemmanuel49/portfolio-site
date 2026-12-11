@@ -94,8 +94,9 @@ export const experiences: Experience[] = [
 export const projects: Project[] = [
   {
     title: "Ọjà – Multi-Tenant E-Commerce Platform",
+    subtitle: "Multi-Tenant Commerce Monorepo",
     description:
-      "A full-stack showcase of multi-tenant architecture: separate tenant workspaces with isolated data, custom subdomains, visual storefront designer, session-based auth (HTTP-only cookies with revocation), group/role permissions, and product/variant management. Built using React for the frontend and FastAPI for the backend.",
+      "A full-stack multi-tenant e-commerce monorepo with separate Admin Dashboard and Public Storefront apps. Features tenant-isolated workspaces, a visual storefront designer, Paystack checkout and payment verification, order management with email notifications, per-storefront SEO, HTTP-only session auth with revocation, RBAC groups, and hand-written SQL on FastAPI + PostgreSQL.",
     tech: [
       "TypeScript",
       "React",
@@ -103,6 +104,8 @@ export const projects: Project[] = [
       "FastAPI",
       "Python",
       "PostgreSQL",
+      "Alembic",
+      "Paystack",
       "HTTP-only Sessions",
       "Multi-Tenancy",
     ],
@@ -113,21 +116,40 @@ export const projects: Project[] = [
   },
   {
     title: "LockKeep",
+    subtitle: "Self-Hosted Secrets Manager",
     description:
-      "Zero Trust Secrets Manager LockKeep is a self- hosted, zero - knowledge secrets manager built with security - first principles.It encrypts all vault items client - side, supports modern KDF algorithms(scrypt, Argon2id), and automatically migrates secrets to match your organization's current crypto policy.",
-    tech: [
-      "TypeScript",
-      "React",
-      "Tailwind CSS",
-      "Gin",
-      "Golang",
-      "MongoDB",
-      "Auth0",
-      "Docker",
-      "Traefik"
+      "A self-hosted secrets manager built as two products sharing one cryptographic core and Go/MongoDB backend architecture, complete with a browser extension and composite GitHub Action for CI secret injection.",
+    sides: [
+      {
+        name: "Personal",
+        summary:
+          "Zero-knowledge password & credential vault (web app + MV3 browser extension) with client-side Argon2id and AES-256-GCM encryption.",
+        appUrl: "https://lockkeep-personal.vercel.app",
+        apiUrl: "https://lockkeep-personal-api.onrender.com",
+      },
+      {
+        name: "Organizations",
+        summary:
+          "Shared team vault with RBAC, projects, HashiCorp-KV-style versioned secret paths (HKDF-SHA256 + AES-256-GCM), and audit trails.",
+        appUrl: "https://lockkeep-org.vercel.app",
+        apiUrl: "https://lockkeep-org-api.onrender.com",
+      },
     ],
-    image: "https://res.cloudinary.com/dikkedkzf/image/upload/v1784633843/Screenshot_2026-07-21_122202_ape5sd.png",
+    tech: [
+      "Go",
+      "Gin",
+      "MongoDB",
+      "React",
+      "TypeScript",
+      "WXT (MV3)",
+      "Argon2id",
+      "AES-256-GCM",
+      "HKDF-SHA256",
+      "JWT Auth",
+      "Docker",
+    ],
+    image:
+      "https://res.cloudinary.com/dikkedkzf/image/upload/v1784633843/Screenshot_2026-07-21_122202_ape5sd.png",
     githubUrl: "https://github.com/akinolaemmanuel49/lockkeep",
-    demoUrl:"https://lockkeep.vercel.app"
-  }
+  },
 ];

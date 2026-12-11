@@ -1,4 +1,4 @@
-import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Github, Server } from "lucide-react";
 import type { Project } from "../shared/types";
 
 type ProjectsProps = {
@@ -57,12 +57,83 @@ export function Projects({ projects, sectionsRef }: ProjectsProps) {
 
               {/* Card body */}
               <div className="flex flex-col flex-1 p-6 sm:p-7">
+                {project.subtitle && (
+                  <p className="font-mono text-xs text-sky-600 dark:text-sky-400 uppercase tracking-wider mb-1">
+                    {project.subtitle}
+                  </p>
+                )}
+
                 <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors mb-2.5">
                   {project.title}
                 </h3>
+
                 <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
                   {project.description}
                 </p>
+
+                {/* Two-sided product breakdown (e.g. LockKeep Personal & Organizations) */}
+                {project.sides && project.sides.length > 0 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                    {project.sides.map((side) => (
+                      <div
+                        key={side.name}
+                        className="
+                          rounded-xl border border-slate-200/80 dark:border-white/10
+                          bg-slate-50/80 dark:bg-white/[0.03]
+                          p-3.5 flex flex-col
+                        "
+                      >
+                        <div className="flex items-center gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="w-1.5 h-1.5 rounded-full bg-sky-500 dark:bg-sky-400 shrink-0"
+                          />
+                          <h4 className="font-semibold text-sm text-slate-900 dark:text-white">
+                            {side.name}
+                          </h4>
+                        </div>
+                        <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mt-1 mb-3">
+                          {side.summary}
+                        </p>
+                        <div className="mt-auto flex flex-wrap gap-2">
+                          {side.appUrl && (
+                            <a
+                              href={side.appUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="
+                                inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium
+                                bg-slate-900 text-white dark:bg-sky-400 dark:text-slate-950
+                                hover:bg-sky-600 dark:hover:bg-sky-300
+                                transition-colors
+                              "
+                            >
+                              <span>Web App</span>
+                              <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                            </a>
+                          )}
+                          {side.apiUrl && (
+                            <a
+                              href={side.apiUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="
+                                inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium
+                                border border-slate-300/80 dark:border-white/15
+                                text-slate-700 dark:text-slate-200
+                                hover:border-sky-400/60 hover:text-sky-600 dark:hover:text-sky-400
+                                transition-colors
+                              "
+                            >
+                              <Server className="w-3 h-3" aria-hidden="true" />
+                              <span>API</span>
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 {/* Tech pills */}
                 <div className="flex flex-wrap gap-2 mb-6">
@@ -111,7 +182,11 @@ export function Projects({ projects, sectionsRef }: ProjectsProps) {
                         transition-colors
                       "
                     >
-                      <span>Live Demo</span>
+                      <span>
+                        {project.demoUrl.includes("youtu")
+                          ? "Watch Demo"
+                          : "Live Demo"}
+                      </span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   )}

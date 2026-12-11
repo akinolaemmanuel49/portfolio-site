@@ -17,9 +17,18 @@ export type Experience = {
   achievements: Achievement[];
 };
 
+export type ProjectSide = {
+  name: string;
+  summary: string;
+  appUrl?: string;
+  apiUrl?: string;
+};
+
 export type Project = {
   title: string;
+  subtitle?: string;
   description: string;
+  sides?: ProjectSide[];
   tech: string[];
   image: string;
   liveUrl?: string;
