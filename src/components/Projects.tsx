@@ -27,12 +27,27 @@ function ProjectPreview({ project }: { project: Project }) {
   const activeSlide = slides[currentIndex];
   const hasMultiple = slides.length > 1;
 
+  const groups = slides.reduce<string[]>((acc, slide) => {
+    if (slide.group && !acc.includes(slide.group)) {
+      acc.push(slide.group);
+    }
+    return acc;
+  }, []);
+  const hasMultipleGroups = groups.length > 1;
+
   const goPrev = () => {
     setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
   };
 
   const goNext = () => {
     setActiveIndex((prev) => (prev + 1) % slides.length);
+  };
+
+  const jumpToGroup = (groupName: string) => {
+    const idx = slides.findIndex((slide) => slide.group === groupName);
+    if (idx !== -1) {
+      setActiveIndex(idx);
+    }
   };
 
   return (
@@ -56,17 +71,53 @@ function ProjectPreview({ project }: { project: Project }) {
         <>
           {/* Top-left screenshot caption badge */}
           <div
-            className="
-              absolute top-3 left-3 max-w-[calc(100%-5.5rem)]
-              px-3 py-1 rounded-full
+            className={`
+              absolute top-3 left-3 px-3 py-1 rounded-full
               bg-slate-950/75 backdrop-blur-md border border-white/15
               font-mono text-[11px] text-slate-100 truncate
-            "
+              ${hasMultipleGroups ? "max-w-[48%]" : "max-w-[calc(100%-5.5rem)]"}
+            `}
           >
-            {activeSlide.group
-              ? `${activeSlide.group} · ${activeSlide.caption}`
-              : activeSlide.caption}
+            {hasMultipleGroups
+              ? activeSlide.caption
+              : activeSlide.group
+                ? `${activeSlide.group} · ${activeSlide.caption}`
+                : activeSlide.caption}
           </div>
+
+          {/* Top-right group switcher */}
+          {hasMultipleGroups && (
+            <div
+              className="
+                absolute top-3 right-3 flex items-center gap-0.5 p-0.5 rounded-full
+                bg-slate-950/75 backdrop-blur-md border border-white/15
+              "
+              role="group"
+              aria-label="Screenshot product view"
+            >
+              {groups.map((groupName) => {
+                const isGroupActive = activeSlide.group === groupName;
+                return (
+                  <button
+                    key={groupName}
+                    type="button"
+                    onClick={() => jumpToGroup(groupName)}
+                    aria-pressed={isGroupActive}
+                    className={`
+                      px-2.5 py-0.5 rounded-full font-mono text-[11px] transition-colors cursor-pointer
+                      ${
+                        isGroupActive
+                          ? "bg-sky-400 text-slate-950 font-semibold"
+                          : "text-slate-200 hover:text-white"
+                      }
+                    `}
+                  >
+                    {groupName}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {/* Left / right controls */}
           <button

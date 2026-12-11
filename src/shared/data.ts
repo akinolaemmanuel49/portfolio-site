@@ -148,8 +148,23 @@ export const projects: Project[] = [
       "JWT Auth",
       "Docker",
     ],
-    image: "/assets/projects/lockkeep/org/secrets.png",
+    image: "/assets/projects/lockkeep/personal/vault.png",
     images: [
+      {
+        src: "/assets/projects/lockkeep/personal/vault.png",
+        caption: "Encrypted Vault",
+        group: "Personal",
+      },
+      {
+        src: "/assets/projects/lockkeep/personal/signin.jpg",
+        caption: "Sign In & Overview",
+        group: "Personal",
+      },
+      {
+        src: "/assets/projects/lockkeep/personal/vault-locked.png",
+        caption: "Master Password & Extension",
+        group: "Personal",
+      },
       {
         src: "/assets/projects/lockkeep/org/secrets.png",
         caption: "Versioned Secret Paths",
