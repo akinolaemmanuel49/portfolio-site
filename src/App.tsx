@@ -13,6 +13,7 @@ import { Skills } from "./components/Skills";
 import { Experience } from "./components/Experience";
 import { Nav } from "./components/Nav";
 import { Starfield } from "./components/Starfield";
+import { CelestialCursor } from "./components/CelestialCursor";
 
 function App() {
   const [theme, setTheme] = useState<"light" | "dark">(() => {
@@ -76,6 +77,7 @@ function App() {
   return (
     <div className="min-h-screen relative bg-slate-50 text-slate-900 dark:bg-[#050816] dark:text-slate-100 transition-colors duration-300">
       <Starfield theme={theme} />
+      <CelestialCursor theme={theme} />
 
       <div className="relative z-10">
         <Nav
