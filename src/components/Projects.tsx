@@ -1,5 +1,13 @@
-import { ArrowUpRight, ExternalLink, Github, Server } from "lucide-react";
-import type { Project } from "../shared/types";
+import { useState } from "react";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Github,
+  Server,
+} from "lucide-react";
+import type { Project, ProjectImage } from "../shared/types";
 
 type ProjectsProps = {
   projects: Project[];
@@ -7,6 +15,118 @@ type ProjectsProps = {
     [key: string]: HTMLElement | null;
   }>;
 };
+
+function ProjectPreview({ project }: { project: Project }) {
+  const slides: ProjectImage[] =
+    project.images && project.images.length > 0
+      ? project.images
+      : [{ src: project.image, caption: `${project.title} preview` }];
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const currentIndex = activeIndex >= slides.length ? 0 : activeIndex;
+  const activeSlide = slides[currentIndex];
+  const hasMultiple = slides.length > 1;
+
+  const goPrev = () => {
+    setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const goNext = () => {
+    setActiveIndex((prev) => (prev + 1) % slides.length);
+  };
+
+  return (
+    <div className="relative aspect-16/10 overflow-hidden bg-slate-900">
+      <img
+        src={activeSlide.src}
+        alt={
+          activeSlide.group
+            ? `${project.title} (${activeSlide.group}) — ${activeSlide.caption}`
+            : activeSlide.caption
+        }
+        loading="lazy"
+        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-linear-to-t from-slate-950/75 via-slate-950/10 to-transparent pointer-events-none"
+      />
+
+      {hasMultiple && (
+        <>
+          {/* Top-left screenshot caption badge */}
+          <div
+            className="
+              absolute top-3 left-3 max-w-[calc(100%-5.5rem)]
+              px-3 py-1 rounded-full
+              bg-slate-950/75 backdrop-blur-md border border-white/15
+              font-mono text-[11px] text-slate-100 truncate
+            "
+          >
+            {activeSlide.group
+              ? `${activeSlide.group} · ${activeSlide.caption}`
+              : activeSlide.caption}
+          </div>
+
+          {/* Left / right controls */}
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous screenshot"
+            className="
+              absolute left-2.5 top-1/2 -translate-y-1/2
+              w-8 h-8 rounded-full flex items-center justify-center
+              bg-slate-950/70 backdrop-blur-md border border-white/15
+              text-white hover:bg-sky-500 hover:border-sky-400
+              transition-colors cursor-pointer
+            "
+          >
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next screenshot"
+            className="
+              absolute right-2.5 top-1/2 -translate-y-1/2
+              w-8 h-8 rounded-full flex items-center justify-center
+              bg-slate-950/70 backdrop-blur-md border border-white/15
+              text-white hover:bg-sky-500 hover:border-sky-400
+              transition-colors cursor-pointer
+            "
+          >
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+
+          {/* Bottom-center dot indicators */}
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/60 backdrop-blur-md border border-white/10">
+            {slides.map((slide, idx) => {
+              const isActive = idx === currentIndex;
+              return (
+                <button
+                  key={`${slide.src}-${idx}`}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`View screenshot ${idx + 1}: ${slide.caption}`}
+                  aria-current={isActive ? "true" : undefined}
+                  className={`
+                    h-1.5 rounded-full transition-all duration-200 cursor-pointer
+                    ${
+                      isActive
+                        ? "w-5 bg-sky-400"
+                        : "w-1.5 bg-white/40 hover:bg-white/70"
+                    }
+                  `}
+                />
+              );
+            })}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 export function Projects({ projects, sectionsRef }: ProjectsProps) {
   return (
@@ -41,19 +161,8 @@ export function Projects({ projects, sectionsRef }: ProjectsProps) {
                 transition-all duration-300
               "
             >
-              {/* Preview image */}
-              <div className="relative aspect-16/10 overflow-hidden bg-slate-900">
-                <img
-                  src={project.image}
-                  alt={`${project.title} preview`}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-linear-to-t from-slate-950/60 via-transparent to-transparent"
-                />
-              </div>
+              {/* Preview image / gallery */}
+              <ProjectPreview project={project} />
 
               {/* Card body */}
               <div className="flex flex-col flex-1 p-6 sm:p-7">

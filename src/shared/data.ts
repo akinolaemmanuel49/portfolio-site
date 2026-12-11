@@ -148,8 +148,34 @@ export const projects: Project[] = [
       "JWT Auth",
       "Docker",
     ],
-    image:
-      "https://res.cloudinary.com/dikkedkzf/image/upload/v1784633843/Screenshot_2026-07-21_122202_ape5sd.png",
+    image: "/assets/projects/lockkeep/org/secrets.png",
+    images: [
+      {
+        src: "/assets/projects/lockkeep/org/secrets.png",
+        caption: "Versioned Secret Paths",
+        group: "Organizations",
+      },
+      {
+        src: "/assets/projects/lockkeep/org/signin.jpg",
+        caption: "Sign In & Overview",
+        group: "Organizations",
+      },
+      {
+        src: "/assets/projects/lockkeep/org/audit-log.png",
+        caption: "Audit Log",
+        group: "Organizations",
+      },
+      {
+        src: "/assets/projects/lockkeep/org/projects.png",
+        caption: "Organization Projects",
+        group: "Organizations",
+      },
+      {
+        src: "/assets/projects/lockkeep/org/settings.png",
+        caption: "Organization Settings",
+        group: "Organizations",
+      },
+    ],
     githubUrl: "https://github.com/akinolaemmanuel49/lockkeep",
   },
 ];

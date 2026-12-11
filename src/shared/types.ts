@@ -24,6 +24,12 @@ export type ProjectSide = {
   apiUrl?: string;
 };
 
+export type ProjectImage = {
+  src: string;
+  caption: string;
+  group?: string;
+};
+
 export type Project = {
   title: string;
   subtitle?: string;
@@ -31,6 +37,7 @@ export type Project = {
   sides?: ProjectSide[];
   tech: string[];
   image: string;
+  images?: ProjectImage[];
   liveUrl?: string;
   githubUrl?: string;
   demoUrl?: string;
