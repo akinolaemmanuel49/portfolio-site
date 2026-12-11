@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   developer,
   experiences,
@@ -7,13 +7,12 @@ import {
   tagline,
 } from "./shared/data";
 import { Footer } from "./components/Footer";
-import { ThemeButton } from "./components/ThemeButton";
 import { Projects } from "./components/Projects";
-import type { Star } from "./shared/types";
 import { Hero } from "./components/Hero";
 import { Skills } from "./components/Skills";
 import { Experience } from "./components/Experience";
 import { Nav } from "./components/Nav";
+import { Starfield } from "./components/Starfield";
 
 function App() {
   const [theme, setTheme] = useState<"light" | "dark">(() => {
@@ -42,45 +41,10 @@ function App() {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
-  // Stars data — generated once
-  const stars: Star = useMemo(() => {
-    const generateStars = (
-      count: number,
-      minSize: number,
-      maxSize: number,
-      opacity: number,
-    ) =>
-      Array.from({ length: count }, (_, i) => ({
-        id: `star-${i}`,
-        size: minSize + Math.random() * (maxSize - minSize),
-        top: Math.random() * 100,
-        left: Math.random() * 100,
-        delay: Math.random() * 10,
-        duration: 3 + Math.random() * 7,
-        opacity,
-      }));
-
-    const generateShooting = (count: number) =>
-      Array.from({ length: count }, (_, i) => ({
-        id: `shooting-${i}`,
-        top: 5 + Math.random() * 70,
-        left: Math.random() * 100,
-        delay: i * 0,
-        duration: 1.2 + Math.random() * 1.5,
-      }));
-
-    return {
-      large: generateStars(35, 1, 3, 0.5),
-      medium: generateStars(80, 1.5, 4, 0.7),
-      small: generateStars(140, 0.8, 2.5, 0.9),
-      shooting: generateShooting(20),
-    };
-  }, []);
-
   useEffect(() => {
     const observerOptions: IntersectionObserverInit = {
       root: null,
-      rootMargin: "-50% 0px -50% 0px",
+      rootMargin: "-40% 0px -55% 0px",
       threshold: 0,
     };
 
@@ -110,41 +74,37 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
-      {/* Theme button positioned in top-right corner */}
-      <div className="fixed top-20 right-4 z-50">
-        <ThemeButton theme={theme} setTheme={setTheme} />
+    <div className="min-h-screen relative bg-slate-50 text-slate-900 dark:bg-[#050816] dark:text-slate-100 transition-colors duration-300">
+      <Starfield theme={theme} />
+
+      <div className="relative z-10">
+        <Nav
+          activeSection={activeSection}
+          scrollToSection={scrollToSection}
+          developer={developer}
+          isMobileMenuOpen={isMobileMenuOpen}
+          setIsMobileMenuOpen={setIsMobileMenuOpen}
+          theme={theme}
+          setTheme={setTheme}
+        />
+
+        <main>
+          <Hero
+            sectionsRef={sectionsRef}
+            developer={developer}
+            tagline={tagline}
+            scrollToSection={scrollToSection}
+          />
+
+          <Skills sectionsRef={sectionsRef} skills={skills} />
+
+          <Experience sectionsRef={sectionsRef} experiences={experiences} />
+
+          <Projects projects={projects} sectionsRef={sectionsRef} />
+        </main>
+
+        <Footer scrollToSection={scrollToSection} />
       </div>
-
-      {/* Navigation */}
-      <Nav
-        activeSection={activeSection}
-        scrollToSection={scrollToSection}
-        developer={developer}
-        isMobileMenuOpen={isMobileMenuOpen}
-        setIsMobileMenuOpen={setIsMobileMenuOpen}
-      />
-
-      {/* Hero Section */}
-      <Hero
-        sectionsRef={sectionsRef}
-        stars={stars}
-        developer={developer}
-        tagline={tagline}
-        scrollToSection={scrollToSection}
-      />
-
-      {/* Skills Section */}
-      <Skills sectionsRef={sectionsRef} skills={skills} />
-
-      {/* Experience Section */}
-      <Experience sectionsRef={sectionsRef} experiences={experiences} />
-
-      {/* Projects Section */}
-      <Projects projects={projects} sectionsRef={sectionsRef} />
-
-      {/* Footer */}
-      <Footer />
     </div>
   );
 }

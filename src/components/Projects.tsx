@@ -1,105 +1,137 @@
-import { Code2, ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import type { Project } from "../shared/types";
 
-export function Projects({
-  projects,
-  sectionsRef,
-}: {
+type ProjectsProps = {
   projects: Project[];
   sectionsRef: React.RefObject<{
     [key: string]: HTMLElement | null;
   }>;
-}) {
+};
+
+export function Projects({ projects, sectionsRef }: ProjectsProps) {
   return (
     <section
       id="projects"
       ref={(el) => {
         sectionsRef.current.projects = el;
       }}
-      className="min-h-screen flex items-center py-16 sm:py-20 px-4 sm:px-6"
+      className="py-24 sm:py-28 px-4 sm:px-6"
     >
-      <div className="max-w-6xl mx-auto w-full">
-        <div className="flex items-center gap-4 mb-8 sm:mb-12">
-          <Code2
-            className="w-8 h-8 sm:w-10 sm:h-10 text-cyan-400"
-            aria-hidden="true"
-          />
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold">
+      <div className="max-w-5xl mx-auto">
+        {/* Section header */}
+        <div className="mb-12 sm:mb-14">
+          <p className="font-mono text-xs sm:text-sm uppercase tracking-widest text-sky-600 dark:text-sky-400 mb-2">
+            03 // Featured Work
+          </p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
             Featured Projects
           </h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {projects.map((project, index) => (
             <article
-              key={index}
-              className="group relative bg-white/80 dark:bg-slate-800/50 backdrop-blur-sm overflow-hidden border border-slate-200 dark:border-slate-700 hover:border-cyan-400 transition-all duration-300 hover:scale-[1.02]"
+              key={`${project.title}-${index}`}
+              className="
+                group flex flex-col rounded-2xl overflow-hidden
+                border border-slate-200/80 dark:border-white/10
+                bg-white/75 dark:bg-slate-900/55 backdrop-blur-xl
+                hover:-translate-y-1.5 hover:border-sky-400/50
+                hover:shadow-2xl hover:shadow-sky-500/10
+                transition-all duration-300
+              "
             >
-              <div className="relative h-48 overflow-hidden">
+              {/* Preview image */}
+              <div className="relative aspect-16/10 overflow-hidden bg-slate-900">
                 <img
                   src={project.image}
                   alt={`${project.title} preview`}
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-white dark:from-slate-900 to-transparent opacity-60" />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-linear-to-t from-slate-950/60 via-transparent to-transparent"
+                />
               </div>
-              <div className="p-5 sm:p-6">
-                <h3 className="text-lg sm:text-xl font-bold mb-2 group-hover:text-cyan-400 transition-colors">
+
+              {/* Card body */}
+              <div className="flex flex-col flex-1 p-6 sm:p-7">
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors mb-2.5">
                   {project.title}
                 </h3>
-                <p className="text-slate-600 dark:text-gray-400 mb-4 text-sm sm:text-base">
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
                   {project.description}
                 </p>
-                <div className="flex flex-wrap gap-2 mb-5">
+
+                {/* Tech pills */}
+                <div className="flex flex-wrap gap-2 mb-6">
                   {project.tech.map((tech, i) => (
                     <span
-                      key={i}
-                      className="text-xs px-3 py-1 bg-cyan-400/10 text-cyan-400 border border-cyan-400/20 rounded"
+                      key={`${tech}-${i}`}
+                      className="
+                        font-mono text-xs px-2.5 py-1 rounded-full
+                        bg-sky-500/10 text-sky-700 dark:text-sky-300
+                        border border-sky-500/20
+                      "
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-                <div className="flex flex-row gap-2 justify-between">
+
+                {/* Action bar */}
+                <div className="mt-auto pt-5 border-t border-slate-200/70 dark:border-white/10 flex flex-wrap items-center gap-3">
                   {project.liveUrl && (
-                    <button
-                      className="flex items-center gap-2 text-cyan-400 hover:gap-3 transition-all text-sm sm:text-base cursor-pointer"
-                      aria-label={`View ${project.title} project`}
-                      onClick={() => window.open(project.liveUrl, "_blank")}
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="
+                        inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium
+                        bg-slate-900 text-white dark:bg-sky-400 dark:text-slate-950
+                        hover:bg-sky-600 dark:hover:bg-sky-300
+                        transition-colors
+                      "
                     >
-                      <span>View Project</span>
-                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    </button>
+                      <span>Live Site</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="
+                        inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium
+                        bg-slate-900 text-white dark:bg-sky-400 dark:text-slate-950
+                        hover:bg-sky-600 dark:hover:bg-sky-300
+                        transition-colors
+                      "
+                    >
+                      <span>Live Demo</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
                   )}
 
                   {project.githubUrl && (
-                    <button
-                      className="flex items-center gap-2 text-cyan-400 hover:gap-3 transition-all text-sm sm:text-base cursor-pointer"
-                      aria-label={`View ${project.title} project github`}
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="
+                        inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium
+                        border border-slate-300/90 dark:border-white/15
+                        text-slate-700 dark:text-slate-200
+                        hover:border-sky-400/60 hover:text-sky-600 dark:hover:text-sky-400
+                        transition-colors
+                      "
                     >
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        View Github
-                      </a>
-                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                  )}
-                  {project.demoUrl && (
-                    <button
-                      className="flex items-center gap-2 text-cyan-400 hover:gap-3 transition-all text-sm sm:text-base cursor-pointer"
-                      aria-label={`View ${project.title} project demo`}
-                    >
-                      <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        View Demo
-                      </a>
-                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    </button>
+                      <Github className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Source Code</span>
+                    </a>
                   )}
                 </div>
               </div>

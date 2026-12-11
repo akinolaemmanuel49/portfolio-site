@@ -1,5 +1,4 @@
-import { Code2 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import type { Skill } from "../shared/types";
 import { categoryOrder } from "../shared/data";
 
@@ -11,62 +10,35 @@ type Props = {
 };
 
 export function Skills({ sectionsRef, skills }: Props) {
-  const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
-  const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
-  const grouped = skills.reduce(
-    (acc, skill) => {
-      (acc[skill.category] ||= []).push(skill);
-      return acc;
-    },
-    {} as Record<string, Skill[]>,
-  );
+  const { orderedSkills, categories } = useMemo(() => {
+    const grouped = skills.reduce(
+      (acc, skill) => {
+        (acc[skill.category] ||= []).push(skill);
+        return acc;
+      },
+      {} as Record<string, Skill[]>,
+    );
 
-  // Flatten skills in category order
-  const orderedSkills = categoryOrder.flatMap(
-    (category) => grouped[category] || [],
-  );
+    const availableCategories = categoryOrder.filter(
+      (category) => (grouped[category] || []).length > 0,
+    );
 
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>, name: string) => {
-    const card = cardRefs.current[name];
-    if (!card) return;
+    const flat = availableCategories.flatMap(
+      (category) => grouped[category] || [],
+    );
 
-    const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width;
-    const y = (e.clientY - rect.top) / rect.height;
+    return {
+      orderedSkills: flat,
+      categories: ["All", ...availableCategories],
+    };
+  }, [skills]);
 
-    const rotateY = (x - 0.5) * 30;
-    const rotateX = (0.5 - y) * 30;
-    const intensity =
-      Math.sqrt(Math.pow(x - 0.5, 2) + Math.pow(y - 0.5, 2)) * 2;
-
-    card.style.transform = `
-      perspective(1000px)
-      rotateX(${rotateX}deg)
-      rotateY(${rotateY}deg)
-      scale3d(1.05, 1.05, 1.05)
-    `;
-
-    card.style.boxShadow = `
-      ${(x - 0.5) * 20}px
-      ${(y - 0.5) * 20}px
-      30px
-      rgba(34, 211, 238, ${0.15 + intensity * 0.1})
-    `;
-
-    card.style.borderColor = `rgba(34, 211, 238, ${0.3 + intensity * 0.2})`;
-  };
-
-  const reset = (name: string) => {
-    const card = cardRefs.current[name];
-    if (!card) return;
-
-    card.style.transform =
-      "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
-    card.style.boxShadow = "";
-    card.style.borderColor = "";
-    setHoveredSkill(null);
-  };
+  const visibleSkills =
+    selectedCategory === "All"
+      ? orderedSkills
+      : orderedSkills.filter((skill) => skill.category === selectedCategory);
 
   return (
     <section
@@ -74,94 +46,89 @@ export function Skills({ sectionsRef, skills }: Props) {
       ref={(el) => {
         sectionsRef.current.skills = el;
       }}
-      className="py-20 px-4 sm:px-6"
+      className="py-24 sm:py-28 px-4 sm:px-6"
     >
-      <div className="max-w-6xl mx-auto">
-        <div className="flex items-center gap-4 mb-12">
-          <Code2 className="w-8 h-8 text-cyan-400" />
-          <h2 className="text-3xl md:text-5xl font-bold">
-            Skills & Technologies
-          </h2>
+      <div className="max-w-5xl mx-auto">
+        {/* Section header */}
+        <div className="mb-10 sm:mb-12">
+          <p className="font-mono text-xs sm:text-sm uppercase tracking-widest text-sky-600 dark:text-sky-400 mb-2">
+            01 // Tech Stack
+          </p>
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Skills &amp; Technologies
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md">
+              Core languages, frameworks, databases, and cloud tooling I use in production.
+            </p>
+          </div>
         </div>
 
-        {/* Single grid with all skills in category order */}
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3">
-          {orderedSkills.map((skill) => (
+        {/* Category filter pills */}
+        <div
+          className="flex flex-wrap gap-2 mb-8"
+          role="tablist"
+          aria-label="Filter skills by category"
+        >
+          {categories.map((category) => {
+            const isSelected = selectedCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setSelectedCategory(category)}
+                className={`
+                  font-mono text-xs px-3.5 py-1.5 rounded-full border transition-all duration-200 cursor-pointer
+                  ${
+                    isSelected
+                      ? "bg-slate-900 text-white border-slate-900 dark:bg-sky-400 dark:text-slate-950 dark:border-sky-400 shadow-xs"
+                      : "bg-white/65 dark:bg-slate-900/50 text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-white/10 hover:border-sky-400/50 hover:text-slate-900 dark:hover:text-white"
+                  }
+                `}
+              >
+                {category}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Skills grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
+          {visibleSkills.map((skill) => (
             <div
               key={skill.name}
-              onMouseMove={(e) => {
-                handleMove(e, skill.name);
-                setHoveredSkill(skill.name);
-              }}
-              onMouseLeave={() => reset(skill.name)}
-              className="relative flex justify-center"
+              className="
+                group flex flex-col items-center text-center p-4 rounded-2xl
+                border border-slate-200/80 dark:border-white/10
+                bg-white/70 dark:bg-slate-900/50 backdrop-blur-md
+                hover:-translate-y-1 hover:border-sky-400/50
+                hover:shadow-lg hover:shadow-sky-500/10
+                transition-all duration-200
+              "
             >
               <div
-                ref={(el) => {
-                  cardRefs.current[skill.name] = el;
-                }}
                 className="
-                  flex
-                  items-center
-                  justify-center
-                  w-full
-                  aspect-square
-                  bg-white/70
-                  dark:bg-slate-800/60
-                  border-2
-                  border-slate-200
-                  dark:border-slate-700
-                  backdrop-blur-xl
-                  transition-all
-                  duration-150
-                  ease-out
-                  will-change-transform
-                  cursor-pointer
-                  mb-10
+                  w-12 h-12 rounded-xl mb-3 p-2
+                  bg-slate-100/90 dark:bg-white/90
+                  flex items-center justify-center shadow-xs
+                  group-hover:scale-105 transition-transform duration-200
                 "
-                style={{
-                  borderRadius: 0,
-                  transition:
-                    "transform 0.1s ease-out, box-shadow 0.1s ease-out, border-color 0.1s ease-out",
-                }}
               >
                 <img
                   src={`/assets/icons/${skill.name}.png`}
                   alt={skill.name}
-                  className="
-                    w-20
-                    h-20
-                    object-contain
-                    pointer-events-none
-                  "
-                  style={{ borderRadius: 0 }}
+                  loading="lazy"
+                  className="w-full h-full object-contain pointer-events-none"
                 />
               </div>
-
-              {/* Tooltip that appears on hover */}
-              {hoveredSkill === skill.name && (
-                <div
-                  className="
-                    absolute
-                    bottom-0
-                    left-1/2
-                    -translate-x-1/2
-                    px-2
-                    py-1
-                    bg-slate-900
-                    dark:bg-slate-700
-                    text-white
-                    text-xs
-                    font-medium
-                    whitespace-nowrap
-                    pointer-events-none
-                    z-10
-                  "
-                  style={{ borderRadius: 0 }}
-                >
-                  {skill.name}
-                </div>
-              )}
+              <span className="text-sm font-medium text-slate-800 dark:text-slate-100 leading-tight">
+                {skill.name}
+              </span>
+              <span className="mt-1 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                {skill.category}
+              </span>
             </div>
           ))}
         </div>
