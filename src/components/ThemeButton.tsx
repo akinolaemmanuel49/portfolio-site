@@ -1,60 +1,38 @@
-const darkIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    fill="none"
-    viewBox="0 0 24 24"
-    stroke="currentColor"
-  >
-    <path
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      stroke-width="2"
-      d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-    />
-  </svg>
-);
+import { Moon, Sun } from "lucide-react";
 
-const lightIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    fill="none"
-    viewBox="0 0 24 24"
-    stroke="currentColor"
-  >
-    <path
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      stroke-width="2"
-      d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-    />
-  </svg>
-);
-
-export function ThemeButton({
-  theme,
-  setTheme,
-}: {
+type ThemeButtonProps = {
   theme: "light" | "dark";
   setTheme: React.Dispatch<React.SetStateAction<"dark" | "light">>;
-}) {
-  const isDarkmode = theme === "dark";
+};
+
+export function ThemeButton({ theme, setTheme }: ThemeButtonProps) {
+  const isDarkMode = theme === "dark";
 
   const toggleTheme = () => {
-    setTheme(isDarkmode ? "light" : "dark");
+    setTheme(isDarkMode ? "light" : "dark");
   };
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      className="w-10 h-5 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center transition duration-300 shadow hover:cursor-pointer"
+      aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+      title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+      className="
+        w-9 h-9 rounded-full flex items-center justify-center
+        border border-slate-200/80 dark:border-white/10
+        bg-slate-100/80 dark:bg-white/5
+        text-slate-700 dark:text-slate-200
+        hover:border-sky-400/50 hover:text-sky-600 dark:hover:text-sky-400
+        hover:bg-sky-500/10
+        transition-all duration-200 cursor-pointer
+      "
     >
-      <div
-        className={`w-6 h-6 relative rounded-full transition duration-500 transform p-1 text-white ${
-          isDarkmode ? "bg-black translate-x-5" : "bg-gray-500 -translate-x-2"
-        }`}
-      >
-        {isDarkmode ? darkIcon() : lightIcon()}
-      </div>
+      {isDarkMode ? (
+        <Sun className="w-4 h-4" aria-hidden="true" />
+      ) : (
+        <Moon className="w-4 h-4" aria-hidden="true" />
+      )}
     </button>
   );
 }

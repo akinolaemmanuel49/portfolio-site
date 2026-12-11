@@ -8,7 +8,7 @@ type TypewriterTextProps = {
 
 export function TypewriterText({
   text,
-  speed = 100,
+  speed = 90,
   className = "",
 }: TypewriterTextProps) {
   const [displayedText, setDisplayedText] = useState("");
@@ -33,14 +33,18 @@ export function TypewriterText({
     <h1 className={className}>
       {displayedText}
       <span
+        aria-hidden="true"
         className="
-                ml-1
-                inline-block
-                w-0.75
-                h-[0.80em]
-                bg-cyan-400
-                animate-caret-blink
-              "
+          ml-1.5
+          inline-block
+          align-middle
+          w-1
+          h-[0.82em]
+          rounded-full
+          bg-sky-500
+          dark:bg-sky-400
+          animate-caret-blink
+        "
       />
     </h1>
   );
