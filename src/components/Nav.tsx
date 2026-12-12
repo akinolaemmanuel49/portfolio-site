@@ -2,9 +2,15 @@ import { Mail, Menu, X } from "lucide-react";
 import type { Developer } from "../shared/types";
 import { ThemeButton } from "./ThemeButton";
 
+export type SlideMeta = {
+  id: string;
+  label: string;
+};
+
 type NavProps = {
-  activeSection: string;
-  scrollToSection: (section: string) => void;
+  slides: readonly SlideMeta[];
+  activeSlide: number;
+  onSelectSlide: (index: number) => void;
   developer: Developer;
   isMobileMenuOpen: boolean;
   setIsMobileMenuOpen: (isOpen: boolean) => void;
@@ -12,11 +18,10 @@ type NavProps = {
   setTheme: React.Dispatch<React.SetStateAction<"dark" | "light">>;
 };
 
-const NAV_SECTIONS = ["skills", "experience", "projects"] as const;
-
 export function Nav({
-  activeSection,
-  scrollToSection,
+  slides,
+  activeSlide,
+  onSelectSlide,
   developer,
   isMobileMenuOpen,
   setIsMobileMenuOpen,
@@ -24,27 +29,27 @@ export function Nav({
   setTheme,
 }: NavProps) {
   return (
-    <header className="fixed top-4 inset-x-0 z-50 px-4">
-      <div className="max-w-5xl mx-auto">
+    <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto">
         <div
           className="
             rounded-full border border-slate-200/80 dark:border-white/10
             bg-white/75 dark:bg-slate-950/70 backdrop-blur-xl
             shadow-lg shadow-slate-900/5 dark:shadow-black/30
-            px-4 sm:px-5 h-14 flex items-center justify-between gap-4
+            px-4 sm:px-5 h-13 sm:h-14 flex items-center justify-between gap-4
           "
         >
           {/* Brand */}
           <button
             type="button"
-            onClick={() => scrollToSection("hero")}
+            onClick={() => onSelectSlide(0)}
             className="flex items-center gap-2.5 text-left group cursor-pointer"
-            aria-label="Go to home section"
+            aria-label="Go to overview slide"
           >
             <span
               className="
                 w-2 h-2 rounded-full bg-sky-500 dark:bg-sky-400
-                shadow-[0_0_10px_2px_rgba(56,189,248,0.7)]
+                shadow-[0_0_10px_2px_rgba(56,189,248,0.75)]
                 group-hover:scale-125 transition-transform
               "
               aria-hidden="true"
@@ -54,31 +59,34 @@ export function Nav({
             </span>
           </button>
 
-          {/* Desktop nav pills */}
+          {/* Desktop slide pills */}
           <nav
             className="hidden md:flex items-center gap-1"
-            aria-label="Main navigation"
+            aria-label="Slide navigation"
           >
-            {NAV_SECTIONS.map((section) => {
-              const isActive = activeSection === section;
+            {slides.map((slide, index) => {
+              const isActive = activeSlide === index;
               return (
                 <button
-                  key={section}
+                  key={slide.id}
                   type="button"
-                  onClick={() => scrollToSection(section)}
+                  onClick={() => onSelectSlide(index)}
                   className={`
-                    capitalize text-sm font-medium px-3.5 py-1.5 rounded-full
+                    text-sm font-medium px-3.5 py-1.5 rounded-full
                     transition-all duration-200 cursor-pointer border
                     ${
                       isActive
-                        ? "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/25"
+                        ? "bg-sky-500/12 text-sky-600 dark:text-sky-300 border-sky-500/30 shadow-[0_0_16px_rgba(56,189,248,0.16)]"
                         : "border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-white/5"
                     }
                   `}
-                  aria-label={`Go to ${section} section`}
+                  aria-label={`Go to ${slide.label} slide`}
                   aria-current={isActive ? "page" : undefined}
                 >
-                  {section}
+                  <span className="font-mono text-[11px] opacity-60 mr-1.5">
+                    0{index + 1}
+                  </span>
+                  {slide.label}
                 </button>
               );
             })}
@@ -135,40 +143,28 @@ export function Nav({
             "
           >
             <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
-              <button
-                type="button"
-                onClick={() => scrollToSection("hero")}
-                className={`
-                  text-left text-sm font-medium py-2.5 px-3.5 rounded-xl transition-colors cursor-pointer
-                  ${
-                    activeSection === "hero"
-                      ? "bg-sky-500/10 text-sky-600 dark:text-sky-400"
-                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-white/5"
-                  }
-                `}
-                aria-current={activeSection === "hero" ? "page" : undefined}
-              >
-                Home
-              </button>
-              {NAV_SECTIONS.map((section) => {
-                const isActive = activeSection === section;
+              {slides.map((slide, index) => {
+                const isActive = activeSlide === index;
                 return (
                   <button
-                    key={section}
+                    key={slide.id}
                     type="button"
-                    onClick={() => scrollToSection(section)}
+                    onClick={() => onSelectSlide(index)}
                     className={`
-                      capitalize text-left text-sm font-medium py-2.5 px-3.5 rounded-xl transition-colors cursor-pointer
+                      text-left text-sm font-medium py-2.5 px-3.5 rounded-xl transition-colors cursor-pointer flex items-center gap-2
                       ${
                         isActive
                           ? "bg-sky-500/10 text-sky-600 dark:text-sky-400"
                           : "text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-white/5"
                       }
                     `}
-                    aria-label={`Go to ${section} section`}
+                    aria-label={`Go to ${slide.label} slide`}
                     aria-current={isActive ? "page" : undefined}
                   >
-                    {section}
+                    <span className="font-mono text-xs opacity-60">
+                      0{index + 1}
+                    </span>
+                    <span>{slide.label}</span>
                   </button>
                 );
               })}
