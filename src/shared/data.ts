@@ -123,8 +123,24 @@ export const projects: Project[] = [
       "HTTP-only Sessions",
       "Multi-Tenancy",
     ],
-    image:
-      "https://res.cloudinary.com/dikkedkzf/image/upload/v1771089909/Screenshot_61_q8mwz2.png",
+    image: "/assets/projects/oja/admin/studio.jpg",
+    images: [
+      {
+        src: "/assets/projects/oja/admin/studio.jpg",
+        caption: "Storefront Studio v2",
+        group: "Admin",
+      },
+      {
+        src: "/assets/projects/oja/admin/dashboard.jpg",
+        caption: "Dashboard & Quotas",
+        group: "Admin",
+      },
+      {
+        src: "/assets/projects/oja/admin/products.png",
+        caption: "Storefront Products",
+        group: "Admin",
+      },
+    ],
     apiUrl: "https://oja-backend-1oin.onrender.com",
     githubUrl: "https://github.com/akinolaemmanuel49/oja",
     demoUrl: "https://youtu.be/awMucg0w7Ag",
