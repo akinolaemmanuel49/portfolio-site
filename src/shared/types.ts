@@ -39,6 +39,7 @@ export type Project = {
   image: string;
   images?: ProjectImage[];
   liveUrl?: string;
+  apiUrl?: string;
   githubUrl?: string;
   demoUrl?: string;
 };

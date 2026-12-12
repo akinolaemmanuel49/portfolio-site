@@ -96,14 +96,28 @@ export const projects: Project[] = [
     title: "Ọjà – Multi-Tenant E-Commerce Platform",
     subtitle: "Multi-Tenant Commerce Monorepo",
     description:
-      "A full-stack multi-tenant e-commerce monorepo with separate Admin Dashboard and Public Storefront apps. Features tenant-isolated workspaces, a visual storefront designer, Paystack checkout and payment verification, order management with email notifications, per-storefront SEO, HTTP-only session auth with revocation, RBAC groups, and hand-written SQL on FastAPI + PostgreSQL.",
+      "A full-stack multi-tenant e-commerce monorepo with Postgres Row-Level Security (RLS) isolation, Storefront Studio v2 (drag-and-drop WYSIWYG designer with dynamic custom pages), Paystack checkout and multi-tier SaaS subscriptions with backend quota enforcement, HTTP-only session auth, and a hand-written SQL FastAPI backend.",
+    sides: [
+      {
+        name: "Admin Dashboard",
+        summary:
+          "SaaS dashboard with Storefront Studio v2, catalog & bulk assignment, order management, SEO, RBAC, Ctrl+K palette, and subscription billing.",
+        appUrl: "https://oja-app.onrender.com",
+      },
+      {
+        name: "Public Storefront",
+        summary:
+          "Dynamic tenant store renderer with subdomain/path routing, custom pages, guest cart persistence, Paystack checkout, and order history.",
+        appUrl: "https://oja-storefront.onrender.com",
+      },
+    ],
     tech: [
       "TypeScript",
       "React",
       "Tailwind CSS",
       "FastAPI",
       "Python",
-      "PostgreSQL",
+      "PostgreSQL (RLS)",
       "Alembic",
       "Paystack",
       "HTTP-only Sessions",
@@ -111,6 +125,7 @@ export const projects: Project[] = [
     ],
     image:
       "https://res.cloudinary.com/dikkedkzf/image/upload/v1771089909/Screenshot_61_q8mwz2.png",
+    apiUrl: "https://oja-backend-1oin.onrender.com",
     githubUrl: "https://github.com/akinolaemmanuel49/oja",
     demoUrl: "https://youtu.be/awMucg0w7Ag",
   },

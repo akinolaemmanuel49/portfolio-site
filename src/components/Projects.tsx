@@ -368,6 +368,24 @@ export function Projects({ projects, sectionsRef }: ProjectsProps) {
                       <span>Source Code</span>
                     </a>
                   )}
+
+                  {project.apiUrl && (
+                    <a
+                      href={project.apiUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="
+                        inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium
+                        border border-slate-300/90 dark:border-white/15
+                        text-slate-700 dark:text-slate-200
+                        hover:border-sky-400/60 hover:text-sky-600 dark:hover:text-sky-400
+                        transition-colors
+                      "
+                    >
+                      <Server className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>API</span>
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
