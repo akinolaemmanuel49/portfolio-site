@@ -140,10 +140,25 @@ export const projects: Project[] = [
         caption: "Storefront Products",
         group: "Admin",
       },
+      {
+        src: "/assets/projects/oja/storefront/home.jpg",
+        caption: "Storefront Home",
+        group: "Storefront",
+      },
+      {
+        src: "/assets/projects/oja/storefront/catalog.jpg",
+        caption: "Catalog & Filters",
+        group: "Storefront",
+      },
+      {
+        src: "/assets/projects/oja/storefront/cart.jpg",
+        caption: "Cart & Checkout",
+        group: "Storefront",
+      },
     ],
     apiUrl: "https://oja-backend-1oin.onrender.com",
     githubUrl: "https://github.com/akinolaemmanuel49/oja",
-    demoUrl: "https://youtu.be/awMucg0w7Ag",
+    // demoUrl: "https://youtu.be/awMucg0w7Ag",
   },
   {
     title: "LockKeep",
