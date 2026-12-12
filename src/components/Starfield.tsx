@@ -2,6 +2,9 @@ import { useEffect, useRef } from "react";
 
 type StarfieldProps = {
   theme: "light" | "dark";
+  activeSlide?: number;
+  slideDirection?: 1 | -1;
+  warpTrigger?: number;
 };
 
 type BgStar = {
@@ -51,8 +54,30 @@ type Spark = {
   radius: number;
 };
 
-export function Starfield({ theme }: StarfieldProps) {
+export function Starfield({
+  theme,
+  activeSlide = 0,
+  slideDirection = 1,
+  warpTrigger = 0,
+}: StarfieldProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const slideRef = useRef(activeSlide);
+  const directionRef = useRef<1 | -1>(slideDirection);
+  const pendingWarpRef = useRef(0);
+
+  useEffect(() => {
+    slideRef.current = activeSlide;
+  }, [activeSlide]);
+
+  useEffect(() => {
+    directionRef.current = slideDirection;
+  }, [slideDirection]);
+
+  useEffect(() => {
+    if (warpTrigger > 0) {
+      pendingWarpRef.current += 1;
+    }
+  }, [warpTrigger]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -83,15 +108,15 @@ export function Starfield({ theme }: StarfieldProps) {
     resize();
 
     const tints: BgStar["tint"][] = ["white", "sky", "indigo"];
-    const stars: BgStar[] = Array.from({ length: 165 }, (_, i) => {
+    const stars: BgStar[] = Array.from({ length: 175 }, (_, i) => {
       const layer = i % 3;
       const z = layer === 0 ? 0.35 : layer === 1 ? 0.65 : 1.0;
-      const driftAngle = (-0.25 + (Math.random() - 0.5) * 0.45);
+      const driftAngle = -0.25 + (Math.random() - 0.5) * 0.45;
       const driftSpeed = (2 + Math.random() * 5) * z;
       return {
         x: Math.random() * width,
         y: Math.random() * height,
-        radius: (0.6 + Math.random() * 1.4) * (0.65 + z * 0.45),
+        radius: (0.6 + Math.random() * 1.45) * (0.65 + z * 0.45),
         z,
         baseAlpha: 0.25 + Math.random() * 0.65,
         twinkleSpeed: 0.6 + Math.random() * 1.6,
@@ -107,9 +132,12 @@ export function Starfield({ theme }: StarfieldProps) {
       };
     });
 
-    const createShootingStar = (initialDelay = 0): ShootingStar => {
-      const angle = (22 + Math.random() * 16) * (Math.PI / 180);
-      const speed = 780 + Math.random() * 480;
+    const createShootingStar = (
+      initialDelay = 0,
+      energyBoost = 1,
+    ): ShootingStar => {
+      const angle = (20 + Math.random() * 18) * (Math.PI / 180);
+      const speed = (780 + Math.random() * 480) * energyBoost;
       const startX = Math.random() * width * 0.85 - width * 0.1;
       const startY = Math.random() * height * 0.45 - height * 0.05;
       return {
@@ -117,10 +145,10 @@ export function Starfield({ theme }: StarfieldProps) {
         y: startY,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        length: 130 + Math.random() * 130,
-        width: 1.4 + Math.random() * 1.1,
+        length: (130 + Math.random() * 130) * energyBoost,
+        width: (1.4 + Math.random() * 1.1) * (energyBoost > 1 ? 1.15 : 1),
         life: 0,
-        maxLife: 0.75 + Math.random() * 0.55,
+        maxLife: 0.72 + Math.random() * 0.52,
         delay: initialDelay,
         trail: [{ x: startX, y: startY }],
         sparkCooldown: 0,
@@ -165,7 +193,6 @@ export function Starfield({ theme }: StarfieldProps) {
     };
 
     const drawShootingStar = (s: ShootingStar, alpha: number) => {
-      // Draw curved trail from recorded path points, falling back to velocity vector
       const points =
         s.trail.length >= 2
           ? s.trail
@@ -185,7 +212,7 @@ export function Starfield({ theme }: StarfieldProps) {
       for (let i = 0; i < totalSegments; i++) {
         const p0 = points[i];
         const p1 = points[i + 1];
-        const t = (i + 1) / totalSegments; // 0 near tail -> 1 near head
+        const t = (i + 1) / totalSegments;
         const segAlpha = alpha * Math.pow(t, 1.7);
         const segWidth = Math.max(0.35, s.width * t);
 
@@ -211,7 +238,6 @@ export function Starfield({ theme }: StarfieldProps) {
         ctx.stroke();
       }
 
-      // Luminous meteor head
       const headRadius = s.width * 3.4;
       const headGlow = ctx.createRadialGradient(
         s.x,
@@ -237,22 +263,30 @@ export function Starfield({ theme }: StarfieldProps) {
       ctx.restore();
     };
 
-    const drawBgStars = (timeSec: number, scrollY: number, dt: number) => {
+    const brightNodes: { x: number; y: number }[] = [];
+
+    const drawBgStarsAndConstellations = (
+      timeSec: number,
+      dt: number,
+      warpStrength: number,
+      warpDir: 1 | -1,
+    ) => {
       const disruptRadius = 140;
       const maxOffset = 64;
       const springK = 14;
       const damping = Math.exp(-4.2 * dt);
 
+      brightNodes.length = 0;
+
       for (const star of stars) {
         if (dt > 0) {
-          // Very slow ambient drift across the sky
-          star.x = (star.x + star.driftVx * dt + width) % width;
+          const warpDrift = warpStrength * 340 * star.z * -warpDir;
+          star.x = (star.x + (star.driftVx + warpDrift) * dt + width) % width;
           star.y = (star.y + star.driftVy * dt + height) % height;
         }
 
-        const parallaxOffset = (scrollY * star.z * 0.12) % height;
-        const baseY = (star.y - parallaxOffset + height) % height;
         const baseX = star.x % width;
+        const baseY = star.y % height;
 
         if (dt > 0) {
           const curX = baseX + star.ox;
@@ -275,7 +309,6 @@ export function Starfield({ theme }: StarfieldProps) {
             }
           }
 
-          // Smooth spring return to resting orbit
           star.ovx += -star.ox * springK * dt;
           star.ovy += -star.oy * springK * dt;
           star.ovx *= damping;
@@ -296,11 +329,17 @@ export function Starfield({ theme }: StarfieldProps) {
 
         const drawX = baseX + star.ox;
         const drawY = baseY + star.oy;
+
+        if (star.z >= 0.65) {
+          brightNodes.push({ x: drawX, y: drawY });
+        }
+
         const twinkle =
           0.55 + 0.45 * Math.sin(timeSec * star.twinkleSpeed + star.twinklePhase);
         const alpha = Math.min(
           1,
-          (star.baseAlpha * twinkle + star.glowBoost * 0.45) * (isDark ? 1 : 0.5),
+          (star.baseAlpha * twinkle + star.glowBoost * 0.45 + warpStrength * 0.25) *
+            (isDark ? 1 : 0.5),
         );
         const radius = star.radius * (1 + star.glowBoost * 0.55);
 
@@ -321,16 +360,63 @@ export function Starfield({ theme }: StarfieldProps) {
                 : `rgba(100, 116, 139, ${alpha})`;
         }
 
-        ctx.fillStyle = fill;
-        ctx.beginPath();
-        ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
-        ctx.fill();
+        // Subtle horizontal warp streak during slide transitions
+        if (warpStrength > 0.04) {
+          const streakLen = warpStrength * 26 * star.z;
+          ctx.strokeStyle = fill;
+          ctx.lineWidth = Math.max(0.8, radius * 1.15);
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(drawX, drawY);
+          ctx.lineTo(drawX + streakLen * warpDir, drawY);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = fill;
+          ctx.beginPath();
+          ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Delicate constellation filaments between nearby bright stars
+      const linkDist = 105;
+      const linkDistSq = linkDist * linkDist;
+      ctx.lineWidth = 0.7;
+      for (let i = 0; i < brightNodes.length; i++) {
+        const a = brightNodes[i];
+        for (let j = i + 1; j < brightNodes.length; j++) {
+          const b = brightNodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dSq = dx * dx + dy * dy;
+          if (dSq > linkDistSq) continue;
+
+          const dist = Math.sqrt(dSq);
+          let lineAlpha = (1 - dist / linkDist) * (isDark ? 0.075 : 0.05);
+
+          if (pointer.active) {
+            const mx = (a.x + b.x) * 0.5 - pointer.x;
+            const my = (a.y + b.y) * 0.5 - pointer.y;
+            const pDist = Math.hypot(mx, my);
+            if (pDist < 170) {
+              lineAlpha += (1 - pDist / 170) * (isDark ? 0.22 : 0.14);
+            }
+          }
+
+          ctx.strokeStyle = isDark
+            ? `rgba(125, 211, 252, ${lineAlpha})`
+            : `rgba(2, 132, 199, ${lineAlpha})`;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
       }
     };
 
     if (reducedMotion) {
       ctx.clearRect(0, 0, width, height);
-      drawBgStars(0, 0, 0);
+      drawBgStarsAndConstellations(0, 0, 0, 1);
       drawShootingStar(
         {
           x: width * 0.36,
@@ -371,20 +457,41 @@ export function Starfield({ theme }: StarfieldProps) {
     let lastTime = performance.now();
     let spawnTimer = 0.6;
     let nextSpawnInterval = 1.4;
+    let warpRemaining = 0;
+    const WARP_DURATION = 0.55;
 
     const frame = (now: number) => {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
       const timeSec = now / 1000;
-      const scrollY = window.scrollY;
 
-      // Decay pointer velocity when mouse pauses
+      // Consume pending slide-transition warp impulse
+      if (pendingWarpRef.current > 0) {
+        pendingWarpRef.current = 0;
+        warpRemaining = WARP_DURATION;
+        if (shootingStars.length < 6) {
+          shootingStars.push(createShootingStar(0, 1.25));
+          shootingStars.push(createShootingStar(0.12, 1.15));
+        }
+      }
+
+      if (warpRemaining > 0) {
+        warpRemaining = Math.max(0, warpRemaining - dt);
+      }
+      const warpStrength =
+        warpRemaining > 0 ? Math.pow(warpRemaining / WARP_DURATION, 1.4) : 0;
+
       const ptrDecay = Math.exp(-10 * dt);
       pointer.vx *= ptrDecay;
       pointer.vy *= ptrDecay;
 
       ctx.clearRect(0, 0, width, height);
-      drawBgStars(timeSec, scrollY, dt);
+      drawBgStarsAndConstellations(
+        timeSec,
+        dt,
+        warpStrength,
+        directionRef.current,
+      );
 
       spawnTimer += dt;
       if (spawnTimer >= nextSpawnInterval && shootingStars.length < 4) {
@@ -405,7 +512,6 @@ export function Starfield({ theme }: StarfieldProps) {
         s.life += dt;
         s.sparkCooldown = Math.max(0, s.sparkCooldown - dt);
 
-        // Mouse disruption for shooting stars: deflect trajectory + emit sparks
         if (pointer.active) {
           const dx = s.x - pointer.x;
           const dy = s.y - pointer.y;
@@ -420,9 +526,11 @@ export function Starfield({ theme }: StarfieldProps) {
             s.vx += (nx * 2400 * falloff + pointer.vx * 1.4 * falloff) * dt;
             s.vy += (ny * 2400 * falloff + pointer.vy * 1.4 * falloff) * dt;
 
-            // Keep meteor velocity energetic and bounded
             const newSpeed = Math.hypot(s.vx, s.vy) || 1;
-            const clampedSpeed = Math.max(650, Math.min(1450, Math.max(currentSpeed, newSpeed)));
+            const clampedSpeed = Math.max(
+              650,
+              Math.min(1450, Math.max(currentSpeed, newSpeed)),
+            );
             s.vx = (s.vx / newSpeed) * clampedSpeed;
             s.vy = (s.vy / newSpeed) * clampedSpeed;
 
@@ -471,7 +579,6 @@ export function Starfield({ theme }: StarfieldProps) {
         drawShootingStar(s, alpha);
       }
 
-      // Update & render disruption sparks
       const sparkDrag = Math.exp(-3.5 * dt);
       for (let i = sparks.length - 1; i >= 0; i--) {
         const sp = sparks[i];
@@ -491,7 +598,13 @@ export function Starfield({ theme }: StarfieldProps) {
           ? `rgba(186, 230, 253, ${spAlpha})`
           : `rgba(2, 132, 199, ${spAlpha})`;
         ctx.beginPath();
-        ctx.arc(sp.x, sp.y, sp.radius * (1 - sp.life / sp.maxLife * 0.4), 0, Math.PI * 2);
+        ctx.arc(
+          sp.x,
+          sp.y,
+          sp.radius * (1 - (sp.life / sp.maxLife) * 0.4),
+          0,
+          Math.PI * 2,
+        );
         ctx.fill();
       }
 
@@ -513,27 +626,41 @@ export function Starfield({ theme }: StarfieldProps) {
     };
   }, [theme]);
 
+  const parallaxX = (activeSlide - 1.5) * -4.5;
+
   return (
     <div
       className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
       aria-hidden="true"
     >
-      {/* Subtle atmospheric nebula / daylight sky gradients */}
+      {/* Multi-layer cosmic nebula clouds with smooth slide parallax */}
       <div
-        className="
-          absolute -top-40 left-1/2 -translate-x-1/2 w-[56rem] h-[34rem] rounded-full blur-3xl
-          bg-radial from-sky-400/20 via-indigo-400/10 to-transparent
-          dark:from-sky-500/15 dark:via-indigo-600/15 dark:to-transparent
-          animate-pulse-slow
-        "
-      />
-      <div
-        className="
-          absolute bottom-0 right-0 w-[40rem] h-[30rem] rounded-full blur-3xl
-          bg-radial from-indigo-300/15 via-cyan-300/10 to-transparent
-          dark:from-indigo-500/10 dark:via-cyan-500/10 dark:to-transparent
-        "
-      />
+        className="absolute inset-0 transition-transform duration-1000 ease-out"
+        style={{ transform: `translate3d(${parallaxX}%, 0, 0)` }}
+      >
+        <div
+          className="
+            absolute -top-48 left-1/2 -translate-x-1/2 w-[68rem] h-[36rem] rounded-full blur-3xl
+            bg-radial from-sky-400/22 via-indigo-400/12 to-transparent
+            dark:from-sky-500/18 dark:via-indigo-600/18 dark:to-transparent
+            animate-pulse-slow
+          "
+        />
+        <div
+          className="
+            absolute -bottom-32 -left-24 w-[48rem] h-[32rem] rounded-full blur-3xl
+            bg-radial from-violet-300/18 via-sky-300/10 to-transparent
+            dark:from-violet-600/15 dark:via-sky-500/10 dark:to-transparent
+          "
+        />
+        <div
+          className="
+            absolute top-1/3 -right-24 w-[44rem] h-[30rem] rounded-full blur-3xl
+            bg-radial from-cyan-300/15 via-indigo-300/10 to-transparent
+            dark:from-cyan-500/12 dark:via-indigo-500/12 dark:to-transparent
+          "
+        />
+      </div>
       <canvas ref={canvasRef} className="block w-full h-full" />
     </div>
   );
