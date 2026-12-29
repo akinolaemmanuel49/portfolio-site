@@ -37,7 +37,7 @@ export function Experience({ experiences }: ExperienceProps) {
       {/* 12-column Master-Detail Constellation Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
         {/* Left: Constellation role selector */}
-        <div className="lg:col-span-4 relative pl-6 sm:pl-7 flex flex-col justify-center gap-3.5">
+        <div className="lg:col-span-4 relative pl-6 sm:pl-7 flex flex-col justify-center gap-3">
           <div
             aria-hidden="true"
             className="
@@ -55,7 +55,7 @@ export function Experience({ experiences }: ExperienceProps) {
                 onClick={() => setSelectedIndex(index)}
                 aria-pressed={isSelected}
                 className={`
-                  relative text-left rounded-2xl p-4 sm:p-5 border transition-all duration-200 cursor-pointer
+                  relative text-left rounded-2xl p-3.5 sm:p-4 border transition-all duration-200 cursor-pointer
                   backdrop-blur-xl
                   ${
                     isSelected
@@ -68,7 +68,7 @@ export function Experience({ experiences }: ExperienceProps) {
                 <span
                   aria-hidden="true"
                   className={`
-                    absolute -left-6 sm:-left-7 top-6 w-4 h-4 rounded-full
+                    absolute -left-6 sm:-left-7 top-5 w-4 h-4 rounded-full
                     flex items-center justify-center
                     bg-slate-50 dark:bg-[#050816] border transition-all
                     ${
@@ -87,11 +87,11 @@ export function Experience({ experiences }: ExperienceProps) {
                   />
                 </span>
 
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="font-semibold text-base sm:text-lg text-sky-600 dark:text-sky-400">
+                <div className="flex items-start justify-between gap-2 mb-1">
+                  <span className="font-semibold text-base sm:text-lg leading-snug min-w-0 text-sky-600 dark:text-sky-400">
                     {exp.company}
                   </span>
-                  <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
+                  <span className="shrink-0 whitespace-nowrap mt-0.5 font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
                     {exp.achievements.length}{" "}
                     {exp.achievements.length === 1 ? "product" : "products"}
                   </span>
