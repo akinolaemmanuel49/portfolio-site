@@ -158,22 +158,35 @@ export function Experience({ experiences }: ExperienceProps) {
                   bg-slate-50/75 dark:bg-white/[0.03] p-4 sm:p-5
                 "
               >
-                <a
-                  href={ach.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="
-                    inline-flex items-center gap-1.5 mb-3 px-3 py-1 rounded-full
-                    text-xs sm:text-sm font-semibold
-                    bg-sky-500/10 text-sky-700 dark:text-sky-300
-                    border border-sky-500/20
-                    hover:bg-sky-500/20 hover:border-sky-400/40
-                    transition-colors
-                  "
-                >
-                  <span>{ach.product}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
+                {ach.url ? (
+                  <a
+                    href={ach.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="
+                      inline-flex items-center gap-1.5 mb-3 px-3 py-1 rounded-full
+                      text-xs sm:text-sm font-semibold
+                      bg-sky-500/10 text-sky-700 dark:text-sky-300
+                      border border-sky-500/20
+                      hover:bg-sky-500/20 hover:border-sky-400/40
+                      transition-colors
+                    "
+                  >
+                    <span>{ach.product}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span
+                    className="
+                      inline-flex items-center gap-1.5 mb-3 px-3 py-1 rounded-full
+                      text-xs sm:text-sm font-semibold
+                      bg-sky-500/10 text-sky-700 dark:text-sky-300
+                      border border-sky-500/20
+                    "
+                  >
+                    <span>{ach.product}</span>
+                  </span>
+                )}
 
                 <ul className="space-y-2">
                   {ach.points.map((point, j) => (

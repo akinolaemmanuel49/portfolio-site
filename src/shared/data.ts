@@ -3,7 +3,7 @@ import type { Skill, Experience, Project, Developer } from "./types";
 export const developer: Developer = {
   name: "Akinola Abiodun E.",
   description:
-    "Backend-focused web developer with hands-on experience building and maintaining production services in Go and TypeScript. Strong in API design, system architecture, and debugging complex business logic. Growing expertise in AWS and cloud-native deployment, with a consistent focus on clarity, maintainability, and measurable impact.",
+    "Backend-focused software engineer specializing in secure, scalable systems in Go, Python, and TypeScript. Experienced in cross-border fintech infrastructure (FX, KYC/AML, treasury), multi-tenant architectures, and zero-knowledge security, with a focus on clarity, maintainability, and measurable impact.",
   github: "https://github.com/akinolaemmanuel49",
   linkedin: "https://www.linkedin.com/in/akinola-emmanuel/",
   email: "akinolaemmanuel49@gmail.com",
@@ -26,24 +26,66 @@ export const skills: Skill[] = [
   { name: "TypeScript", category: "Language" },
   { name: "Python", category: "Language" },
   { name: "Go", category: "Language" },
+  { name: "SQL", category: "Language" },
   { name: "React", category: "Frontend" },
   { name: "Next.js", category: "Frontend" },
   { name: "Node.js", category: "Backend" },
   { name: "AWS", category: "Cloud/Devops" },
   { name: "Docker", category: "Cloud/Devops" },
-  { name: "PostgresSQL", category: "Database" },
+  { name: "PostgreSQL", category: "Database" },
   { name: "MongoDB", category: "Database" },
+  { name: "Redis", category: "Database" },
   { name: "FastAPI", category: "Backend" },
   { name: "Flask", category: "Backend" },
   { name: "Django", category: "Backend" },
   { name: "Fiber", category: "Backend" },
   { name: "Gin", category: "Backend" },
+  { name: "Chi", category: "Backend" },
   { name: "Git", category: "Version Control" },
   { name: "GitHub", category: "Version Control" },
   { name: "GitHub Actions", category: "CI/CD" },
+  { name: "CodeQL", category: "CI/CD" },
 ];
 
 export const experiences: Experience[] = [
+  {
+    title: "Software Engineer",
+    company: "Omits Financial & Technology Inc.",
+    period: "November, 2026 - Present",
+    description:
+      "Building and maintaining production Go microservices supporting a single cross-border FX and payments product across mobile, compliance, and treasury operations.",
+    achievements: [
+      {
+        product: "Omits",
+        url: "https://myomits.com",
+        points: [
+          "Integrated VOVE ID alongside Persona for unified KYC, KYB, programmatic AML screening, BVN fallback, and runtime partner kill switches across Go services.",
+          "Built tier-aware FX rate pricing, same-currency transfer fee/limit configuration, and Korapay as a 3rd-tier NGN bank payout fallback.",
+          "Engineered treasury balance monitoring with role-based funding alert delivery and multi-currency reconciliation exports (JSON, CSV, XLSX).",
+          "Maintained evolving RBAC authorization matrices, Request-for-Approval (four-eyes principle) and rollback workflows, and PostgreSQL schema migrations.",
+          "Established GitHub Actions CI/CD and security pipelines (golangci-lint, race/integration tests, govulncheck, gosec, gitleaks, CodeQL, and SQL migration checks).",
+        ],
+      },
+    ],
+  },
+  {
+    title: "Full Stack Web Developer",
+    company: "ZirroHQ",
+    period: "August, 2025 - January, 2026",
+    description:
+      "Implemented and maintained features for a scalable SaaS e-commerce platform, focusing on performance optimization and backend efficiency.",
+    achievements: [
+      {
+        product: "Zirro",
+        url: "https://zirro.app",
+        points: [
+          "Developed and maintained a comprehensive SaaS platform that streamlines business operations, from retail inventory management to client-facing storefronts.",
+          "Implemented new features, resolved bugs, and optimized backend performance with emphasis on Go concurrency, enhancing responsiveness and overall efficiency.",
+          "Built full-stack solutions using MongoDB, Go (Fiber) backend, and React + TypeScript frontend.",
+        ],
+      },
+    ],
+  },
   {
     title: "Full Stack Web Developer",
     company: "UnboxdHQ",
@@ -67,24 +109,6 @@ export const experiences: Experience[] = [
           "Fixed critical bugs and optimized image rendering workflows, significantly improving frontend performance and user experience.",
           "Ensured platform stability and reliable delivery of media content.",
           "Developed features using MongoDB, Go (Fiber) backend, and React + TypeScript frontend.",
-        ],
-      },
-    ],
-  },
-  {
-    title: "Full Stack Web Developer",
-    company: "ZirroHQ",
-    period: "August, 2025 - January, 2026",
-    description:
-      "Implemented and maintained features for a scalable SaaS e-commerce platform, focusing on performance optimization and backend efficiency.",
-    achievements: [
-      {
-        product: "Zirro",
-        url: "https://zirro.app",
-        points: [
-          "Developed and maintained a comprehensive SaaS platform that streamlines business operations, from retail inventory management to client-facing storefronts.",
-          "Implemented new features, resolved bugs, and optimized backend performance with emphasis on Go concurrency, enhancing responsiveness and overall efficiency.",
-          "Built full-stack solutions using MongoDB, Go (Fiber) backend, and React + TypeScript frontend.",
         ],
       },
     ],
