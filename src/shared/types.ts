@@ -1,6 +1,7 @@
 export type Skill = {
   name: string;
   category: string;
+  icon?: string;
 };
 
 export type Achievement = {

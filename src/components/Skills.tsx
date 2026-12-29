@@ -103,7 +103,7 @@ export function Skills({ skills }: Props) {
               "
             >
               <img
-                src={`/assets/icons/${skill.name}.png`}
+                src={skill.icon ?? `/assets/icons/${skill.name}.png`}
                 alt={skill.name}
                 loading="lazy"
                 className="w-full h-full object-contain pointer-events-none"
