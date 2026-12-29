@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="nebula" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#050816" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="trail" x1="12" y1="48" x2="48" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0" />
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#f0f9ff" stop-opacity="1" />
+    </linearGradient>
+    <radialGradient id="headGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#050816" />
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#nebula)" />
+  <rect x="2.5" y="2.5" width="59" height="59" rx="15.5" stroke="#38bdf8" stroke-opacity="0.28" />
+
+  <!-- Subtle background stars -->
+  <circle cx="17" cy="20" r="1.4" fill="#e0f2fe" fill-opacity="0.8" />
+  <circle cx="48" cy="46" r="1.6" fill="#a5b4fc" fill-opacity="0.75" />
+  <circle cx="26" cy="50" r="1" fill="#7dd3fc" fill-opacity="0.65" />
+
+  <!-- Shooting star trail -->
+  <path d="M12 48 L47 19" stroke="url(#trail)" stroke-width="3.2" stroke-linecap="round" />
+
+  <!-- Luminous head glow -->
+  <circle cx="47" cy="19" r="9" fill="url(#headGlow)" />
+
+  <!-- 4-point starlight core -->
+  <path d="M47 10.5 L48.9 17.1 L55.5 19 L48.9 20.9 L47 27.5 L45.1 20.9 L38.5 19 L45.1 17.1 Z" fill="#f8fafc" />
+</svg>
