@@ -49,7 +49,7 @@ export const skills: Skill[] = [
 
 export const experiences: Experience[] = [
   {
-    title: "Software Engineer",
+    title: "Support Software Engineer",
     company: "Omits Financial & Technology Inc.",
     period: "November, 2026 - Present",
     description:
